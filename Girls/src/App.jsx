@@ -8,7 +8,6 @@ import {
   ImpactPage,
   EducationPage,
   DonatePage,
-  DashboardPage,
   NotFoundPage,
 } from './pages/Pages';
 
@@ -29,7 +28,7 @@ export default function App() {
                 <Route path="impact" element={<ImpactPage />} />
                 <Route path="education" element={<EducationPage />} />
                 <Route path="donate" element={<DonatePage />} />
-                <Route path="dashboard" element={<DashboardPage />} />
+              
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
               <Footer />

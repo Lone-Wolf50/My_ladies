@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import heroImage from '../assets/hero-girl.png'; // swap with your actual asset path
+import heroImage from '../assets/me.jpg'; // main portrait photo
 
 export default function HeroSection() {
   return (
@@ -84,7 +84,7 @@ export default function HeroSection() {
           <img
             src={heroImage}
             alt="Young Ghanaian girl smiling"
-            className="relative rounded-2xl shadow-elevated object-cover aspect-[4/5] group-hover:scale-[1.02] transition-transform duration-500"
+            className="relative rounded-2xl shadow-elevated object-cover object-top aspect-[4/5] group-hover:scale-[1.02] transition-transform duration-500"
             style={{ width: '100%' }}
             loading="eager"
           />

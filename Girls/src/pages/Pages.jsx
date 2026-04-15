@@ -579,42 +579,7 @@ export function DonatePage() {
 }
 
 /* ─── Dashboard ───────────────────────────────────────────────────────────── */
-export function DashboardPage() {
-  return (
-    <main className="py-16 px-6 md:px-8 max-w-5xl mx-auto">
-      <h1 className="text-4xl font-extrabold mb-2" style={{ fontFamily: 'var(--font-headline)' }}>
-        Dashboard
-      </h1>
-      <p className="mb-12" style={{ color: 'var(--color-on-surface-variant)' }}>
-        Here's what's happening in the movement.
-      </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        {[
-          { icon: 'volunteer_activism', label: 'Girls Supported',     value: '15K+', color: 'var(--color-primary)' },
-          { icon: 'inventory_2',        label: 'Kits Distributed',    value: '50K+', color: 'var(--color-secondary)' },
-          { icon: 'groups',             label: 'Communities Reached', value: '120',  color: 'var(--color-on-tertiary-container)' },
-        ].map(({ icon, label, value, color }) => (
-          <div key={label} className="card shadow-card p-6 rounded-2xl">
-            <span className="material-symbols-outlined mb-3 block" style={{ color, fontSize: '1.75rem' }}>
-              {icon}
-            </span>
-            <div className="stat-number" style={{ color, fontSize: '2.5rem' }}>{value}</div>
-            <p className="text-sm font-medium mt-1" style={{ color: 'var(--color-on-surface-variant)' }}>{label}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="card shadow-card p-8 rounded-2xl">
-        <h2 className="text-xl font-bold mb-6" style={{ fontFamily: 'var(--font-headline)' }}>About the Movement</h2>
-        <p style={{ color: 'var(--color-on-surface-variant)' }}>
-          Living Journal is working to ensure every girl has access to menstrual health products and education. 
-          Follow our progress and learn how you can contribute to making a difference.
-        </p>
-      </div>
-    </main>
-  );
-}
 
 /* ─── 404 ─────────────────────────────────────────────────────────────────── */
 export function NotFoundPage() {
