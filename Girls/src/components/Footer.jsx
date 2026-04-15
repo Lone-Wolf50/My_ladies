@@ -1,24 +1,152 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const QUICK_LINKS = [
-  { to: '/',          label: 'Home'           },
-  { to: '/about',     label: 'About Us'       },
-  { to: '/impact',    label: 'Our Impact'     },
-  { to: '/education', label: 'Education Hub'  },
-  { to: '/donate',    label: 'Donate'         },
-  { to: '/privacy',   label: 'Privacy Policy' },
-  { to: '/terms',     label: 'Terms of Use'   },
+const QUICK_LINK_GROUPS = [
+  {
+    id: 'nav',
+    label: 'Navigation',
+    links: [
+      { to: '/',          label: 'Home'          },
+      { to: '/about',     label: 'About Us'      },
+      { to: '/impact',    label: 'Our Impact'    },
+      { to: '/education', label: 'Education Hub' },
+      { to: '/donate',    label: 'Donate'        },
+    ],
+  },
+  {
+    id: 'legal',
+    label: 'Legal',
+    links: [
+      { label: 'Privacy Policy' },
+      { label: 'Terms of Use'   },
+    ],
+  },
 ];
 
-const RESOURCES = [
-  { to: '/report',   label: 'Annual Report 2024'  },
-  { to: '/careers',  label: 'Careers'             },
-  { to: '/partners', label: 'Our Partners'        },
-  { to: '/press',    label: 'Press & Media'       },
-  { to: '/blog',     label: 'Stories & Updates'   },
-  { to: '/faq',      label: 'FAQ'                 },
+const RESOURCE_GROUPS = [
+  {
+    id: 'org',
+    label: 'Organisation',
+    links: [
+      { label: 'Annual Report 2024' },
+      { label: 'Careers'            },
+      { label: 'Our Partners'       },
+      { label: 'Press & Media'      },
+    ],
+  },
+  {
+    id: 'media',
+    label: 'Media & Support',
+    links: [
+      { label: 'Stories & Updates' },
+      { label: 'FAQ'               },
+    ],
+  },
 ];
+
+/* ─── Reusable Accordion ─────────────────────────────────────────────────── */
+function Accordion({ groups, renderContent }) {
+  const [open, setOpen] = useState(groups[0]?.id ?? null);
+
+  return (
+    <div className="space-y-1.5">
+      {groups.map(({ id, label, ...rest }) => {
+        const isOpen = open === id;
+        return (
+          <div
+            key={id}
+            className="rounded-xl overflow-hidden"
+            style={{
+              border: `1px solid ${isOpen ? 'var(--color-primary)' : 'var(--color-outline-variant)'}`,
+              transition: 'border-color 0.2s',
+            }}
+          >
+            <button
+              onClick={() => setOpen(isOpen ? null : id)}
+              className="w-full flex items-center justify-between px-4 py-3 text-left"
+              aria-expanded={isOpen}
+            >
+              <span
+                className="flex items-center gap-2.5 text-sm font-semibold"
+                style={{ color: 'var(--color-on-surface)' }}
+              >
+                <span
+                  style={{
+                    width: 7,
+                    height: 7,
+                    borderRadius: '50%',
+                    flexShrink: 0,
+                    border: `1.5px solid ${isOpen ? 'var(--color-primary)' : 'var(--color-outline)'}`,
+                    background: isOpen ? 'var(--color-primary)' : 'transparent',
+                    transition: 'background 0.2s, border-color 0.2s',
+                    display: 'inline-block',
+                  }}
+                />
+                {label}
+              </span>
+              <span
+                className="material-symbols-outlined transition-transform duration-300"
+                style={{
+                  fontSize: '1.1rem',
+                  color: 'var(--color-on-surface-variant)',
+                  transform: isOpen ? 'rotate(180deg)' : 'none',
+                }}
+              >
+                expand_more
+              </span>
+            </button>
+
+            <div
+              style={{
+                maxHeight: isOpen ? '300px' : '0',
+                overflow: 'hidden',
+                transition: 'max-height 0.3s ease',
+              }}
+            >
+              <div className="px-4 pb-4 pt-1">
+                {renderContent({ ...rest })}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ─── Link list renderer ─────────────────────────────────────────────────── */
+function LinkList({ links }) {
+  return (
+    <ul className="space-y-2.5">
+      {links.map(({ to, label }) => (
+        <li key={label}>
+          {to ? (
+            <Link
+              to={to}
+              className="flex items-center gap-1.5 text-sm transition-colors group"
+              style={{ color: 'var(--color-on-surface-variant)' }}
+            >
+              <span
+                className="material-symbols-outlined opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
+                style={{ fontSize: '0.875rem', color: 'var(--color-secondary)' }}
+              >
+                arrow_forward
+              </span>
+              {label}
+            </Link>
+          ) : (
+            <span
+              className="text-sm"
+              style={{ color: 'var(--color-on-surface-variant)' }}
+            >
+              {label}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /* ─── Contact Accordion ─────────────────────────────────────────────────── */
 function ContactAccordion() {
@@ -80,9 +208,9 @@ function ContactAccordion() {
         <table className="text-xs w-full" style={{ color: 'var(--color-on-surface-variant)' }}>
           <tbody>
             {[
-              ['Mon – Fri',           '8:00 AM – 5:00 PM'],
-              ['Saturday',            '9:00 AM – 1:00 PM'],
-              ['Sunday & Holidays',   'Closed'],
+              ['Mon – Fri',         '8:00 AM – 5:00 PM'],
+              ['Saturday',          '9:00 AM – 1:00 PM'],
+              ['Sunday & Holidays', 'Closed'            ],
             ].map(([day, time]) => (
               <tr key={day}>
                 <td className="py-0.5 pr-4 font-medium">{day}</td>
@@ -103,7 +231,10 @@ function ContactAccordion() {
           <div
             key={id}
             className="rounded-xl overflow-hidden"
-            style={{ border: `1px solid ${isOpen ? 'var(--color-primary)' : 'var(--color-outline-variant)'}`, transition: 'border-color 0.2s' }}
+            style={{
+              border: `1px solid ${isOpen ? 'var(--color-primary)' : 'var(--color-outline-variant)'}`,
+              transition: 'border-color 0.2s',
+            }}
           >
             <button
               onClick={() => setOpen(isOpen ? null : id)}
@@ -111,7 +242,10 @@ function ContactAccordion() {
               aria-expanded={isOpen}
             >
               <span className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--color-on-surface)' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '1.1rem', color: isOpen ? 'var(--color-primary)' : 'var(--color-on-surface-variant)' }}>
+                <span
+                  className="material-symbols-outlined"
+                  style={{ fontSize: '1.1rem', color: isOpen ? 'var(--color-primary)' : 'var(--color-on-surface-variant)' }}
+                >
                   {icon}
                 </span>
                 {label}
@@ -137,11 +271,17 @@ function ContactAccordion() {
 export default function Footer() {
   return (
     <footer style={{ background: '#f8f8fa', borderTop: '1px solid var(--color-outline-variant)' }} className="rounded-t-3xl">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto" style={{ fontFamily: 'var(--font-body)', fontSize: '0.9375rem' }}>
-
+      <div
+        className="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto"
+        style={{ fontFamily: 'var(--font-body)', fontSize: '0.9375rem' }}
+      >
         {/* Brand column */}
         <div className="md:col-span-1">
-          <Link to="/" className="text-xl font-bold block mb-3" style={{ fontFamily: 'var(--font-headline)', color: 'var(--color-primary)' }}>
+          <Link
+            to="/"
+            className="text-xl font-bold block mb-3"
+            style={{ fontFamily: 'var(--font-headline)', color: 'var(--color-primary)' }}
+          >
             Our Ladies
           </Link>
           <p style={{ color: 'var(--color-on-surface-variant)', fontSize: '0.875rem', lineHeight: 1.65 }}>
@@ -182,52 +322,22 @@ export default function Footer() {
         {/* Quick Links */}
         <div>
           <h4 className="font-semibold mb-5" style={{ color: 'var(--color-on-surface)', fontSize: '0.9375rem' }}>Quick Links</h4>
-          <ul className="space-y-3">
-            {QUICK_LINKS.map(({ to, label }) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  className="flex items-center gap-1.5 text-sm transition-colors group hover:text-secondary"
-                  style={{ color: 'var(--color-on-surface-variant)' }}
-                >
-                  <span
-                    className="material-symbols-outlined opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
-                    style={{ fontSize: '0.875rem', color: 'var(--color-secondary)' }}
-                  >
-                    arrow_forward
-                  </span>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Accordion
+            groups={QUICK_LINK_GROUPS}
+            renderContent={({ links }) => <LinkList links={links} />}
+          />
         </div>
 
         {/* Resources */}
         <div>
           <h4 className="font-semibold mb-5" style={{ color: 'var(--color-on-surface)', fontSize: '0.9375rem' }}>Resources</h4>
-          <ul className="space-y-3 mb-8">
-            {RESOURCES.map(({ to, label }) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  className="flex items-center gap-1.5 text-sm transition-colors group hover:text-secondary"
-                  style={{ color: 'var(--color-on-surface-variant)' }}
-                >
-                  <span
-                    className="material-symbols-outlined opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
-                    style={{ fontSize: '0.875rem', color: 'var(--color-secondary)' }}
-                  >
-                    arrow_forward
-                  </span>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Accordion
+            groups={RESOURCE_GROUPS}
+            renderContent={({ links }) => <LinkList links={links} />}
+          />
 
           {/* Newsletter mini CTA */}
-          <div className="rounded-2xl p-4" style={{ background: 'var(--color-secondary-container)' }}>
+          <div className="rounded-2xl p-4 mt-6" style={{ background: 'var(--color-secondary-container)' }}>
             <p className="text-xs font-bold mb-1" style={{ color: 'var(--color-on-secondary-container)' }}>Stay in the loop</p>
             <p className="text-xs mb-3" style={{ color: 'var(--color-on-surface-variant)' }}>
               Monthly impact updates, straight to your inbox.
